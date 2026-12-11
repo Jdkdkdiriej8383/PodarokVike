@@ -2,9 +2,9 @@
  * Базовая настройка подарка (можно изменить прямо здесь или через кнопку внизу сайта)
  */
 const GIFT_CONFIG = {
-  senderName: "твой тайный (или не очень) поздравитель",
+  senderName: "твой опоздавший, но старательный поздравитель",
   defaultMessage:
-    "Пусть рядом всегда будут люди, с которыми легко смеяться и можно просто молчать, а поводов для радости будет больше, чем свободных дней в календаре. С днём рождения!",
+    "Пусть рядом всегда будут свои люди, с которыми легко смеяться и можно не притворяться, а этот год подарит побольше крутых историй, вдохновения и счастливых совпадений. С прошедшим днём рождения!",
   telegramBotToken: "9161893566:AAFZGlDCKgbWCRrFm8uBFBngLb7iUmibd8Y",
   telegramChatId: "1965081517",
 };
@@ -406,11 +406,13 @@ document.addEventListener("DOMContentLoaded", () => {
     chosen.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
-  // 7. Vika Gift Choice Builder
+  // 7. Vika Gift & Website Profile Builder
   const selections = {
+    color: "Нежно-розовый / пудровый",
+    style: "Нежный минимализм (эстетика Pinterest)",
+    music: "Инди / атмосферная / альт",
+    hobbies: ["Рисование / дизайн"],
     gift: "Вкусный кофе / матча и десерт",
-    vibe: "Спонтанные поездки и приключения",
-    taste: "Шоколад и солёная карамель",
   };
 
   const summaryPreview = document.getElementById("summary-preview");
@@ -421,14 +423,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildReplyText() {
     const note = vikaNoteInput.value.trim();
+    const hobbiesText =
+      selections.hobbies.length > 0 ? selections.hobbies.join(", ") : "по настроению";
     const lines = [
-      "Привет! Спасибо за сайт-открытку ✨",
-      `• Из мини-сюрпризов мне ближе: ${selections.gift}`,
-      `• Мой вайб на этот год: ${selections.vibe}`,
-      `• Идеальный вкус праздника: ${selections.taste}`,
+      "Привет! Заполнила анкету для нового сайта ✨",
+      `• Любимый цвет: ${selections.color}`,
+      `• Стиль и атмосфера: ${selections.style}`,
+      `• Музыка: ${selections.music}`,
+      `• Увлечения: ${hobbiesText}`,
+      `• Мини-сюрприз: ${selections.gift}`,
     ];
     if (note) {
-      lines.push(`• P.S.: ${note}`);
+      lines.push(`• Дополнительно: ${note}`);
     }
     return lines.join("\n");
   }
@@ -439,12 +445,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".chips").forEach((groupEl) => {
     const groupKey = groupEl.dataset.group;
+    const isMulti = groupEl.dataset.multi === "true";
+
     groupEl.addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      groupEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
-      chip.classList.add("is-active");
-      selections[groupKey] = chip.dataset.value;
+
+      if (isMulti) {
+        chip.classList.toggle("is-active");
+        selections[groupKey] = Array.from(groupEl.querySelectorAll(".chip.is-active")).map(
+          (el) => el.dataset.value
+        );
+      } else {
+        groupEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        selections[groupKey] = chip.dataset.value;
+      }
+
       SoundFX.pop();
       renderSummary();
     });

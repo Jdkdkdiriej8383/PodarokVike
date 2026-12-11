@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>С днём рождения, Вика ✨</title>
-  <meta name="description" content="Интерактивный сайт-подарок на день рождения для Вики" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>С прошедшим 16-летием, Вика ✨</title>
+  <meta name="description" content="Запоздалый, но тёплый сайт-подарок на 16-летие Вики" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Background ambient canvas (sparkles & confetti) -->
+  <!-- Background ambient canvas (confetti) -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <!-- Soft radial glows -->
@@ -26,17 +26,17 @@
     <div class="gift-card">
       <div class="gift-card__ribbon-v" aria-hidden="true"></div>
       <div class="gift-card__ribbon-h" aria-hidden="true"></div>
-      <div class="gift-card__badge">Специальная доставка</div>
-      <div class="gift-card__seal" aria-hidden="true">V</div>
+      <div class="gift-card__badge">Запоздалая, но важная доставка</div>
+      <div class="gift-card__seal" aria-hidden="true">16</div>
       <h1 id="intro-title" class="gift-card__title">Для Вики</h1>
       <p class="gift-card__subtitle">
-        Внутри — немного тепла, пара честных признаний и интерактивный сюрприз ко дню рождения.
+        Да, день рождения уже прошёл — но хороший повод поздравить с 16-летием не имеет срока годности.
       </p>
       <button id="open-gift-btn" class="btn btn--primary btn--glow" type="button">
         <span>Открыть подарок</span>
         <span class="btn__icon" aria-hidden="true">✨</span>
       </button>
-      <p class="gift-card__hint">Лучше открывать с хорошим настроением</p>
+      <p class="gift-card__hint">Нажми, чтобы распаковать</p>
     </div>
   </div>
 
@@ -45,7 +45,7 @@
     <div class="container topbar__inner">
       <a href="#hero" class="brand">
         <span class="brand__dot" aria-hidden="true"></span>
-        <span>VIKA · BIRTHDAY EDITION</span>
+        <span>VIKA · SWEET 16</span>
       </a>
       <div class="topbar__actions">
         <button id="sound-toggle" class="icon-btn" type="button" aria-label="Включить или выключить звук" title="Звуковые эффекты">
@@ -63,21 +63,21 @@
         <div class="hero__copy">
           <div class="pill reveal">
             <span class="pill__spark" aria-hidden="true">✦</span>
-            <span>С днём рождения</span>
+            <span>С прошедшим 16-летием</span>
           </div>
           <h1 class="hero__title reveal">
-            С днём рождения, <span class="accent-italic">Вика!</span>
+            С 16-летием, <span class="accent-italic">Вика!</span>
           </h1>
           <p class="hero__lead reveal">
-            Признаюсь честно: я пока знаю о тебе совсем немного. Но вместо дежурной открытки из мессенджера хотелось подарить тебе маленькое, красивое пространство, где всё сделано специально для тебя.
+            Признаюсь честно: я немного опоздал с подарком и пока знаю о тебе совсем немного. Поэтому этот сайт — разминочный сюрприз: здесь можно загадать желание, а ниже рассказать о своих вкусах, чтобы следующий сайт и подарок попали прямо в точку.
           </p>
           <div class="hero__cta reveal">
             <a href="#cake-section" class="btn btn--primary">
-              <span>Загадать желание</span>
+              <span>Задуть свечи</span>
               <span aria-hidden="true">🎂</span>
             </a>
-            <a href="#facts-section" class="btn btn--ghost">
-              <span>Листать дальше</span>
+            <a href="#choice-section" class="btn btn--ghost">
+              <span>Рассказать о себе</span>
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -87,12 +87,12 @@
           <div class="monogram-card">
             <div class="monogram-card__ring"></div>
             <div class="monogram-card__inner">
-              <span class="monogram-card__kicker">LIMITED EDITION</span>
-              <span class="monogram-card__letter">V</span>
-              <span class="monogram-card__caption">Пусть этот год будет твоим любимым</span>
+              <span class="monogram-card__kicker">SWEET 16 · EDITION</span>
+              <span class="monogram-card__letter">16</span>
+              <span class="monogram-card__caption">Лучше с небольшим опозданием, но от души</span>
             </div>
-            <div class="floating-tag floating-tag--1">✨ Новые мечты</div>
-            <div class="floating-tag floating-tag--2">🥂 Тёплые вечера</div>
+            <div class="floating-tag floating-tag--1">✨ Новая глава</div>
+            <div class="floating-tag floating-tag--2">🥂 Поздний сюрприз</div>
           </div>
         </div>
       </div>
@@ -103,42 +103,42 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-eyebrow">Честно без прикрас</span>
-          <h2 class="section-title">Четыре вещи, которые я о тебе уже знаю</h2>
+          <h2 class="section-title">Четыре вещи, которые я уже знаю</h2>
           <p class="section-subtitle">
-            Даже когда информации немного, самые главные факты всё равно на поверхности.
+            Даже когда мы почти не знакомы, главные поводы для поздравления очевидны.
           </p>
         </div>
 
         <div class="facts-grid">
           <article class="fact-card reveal">
             <span class="fact-card__num">01</span>
-            <h3 class="fact-card__title">Имя — уже про победу</h3>
+            <h3 class="fact-card__title">16 — особенная глава</h3>
             <p class="fact-card__text">
-              Вика — от латинского <em>Victoria</em>. Пусть в новом году любые твои планы, идеи и смелые задумки складываются именно так — легко и в твою пользу.
+              Возраст, когда уже есть свой характер, вкус и куча идей, а впереди — море классных моментов и первых открытий. И имя Вика («победа») здесь как раз кстати.
             </p>
           </article>
 
           <article class="fact-card reveal">
             <span class="fact-card__num">02</span>
-            <h3 class="fact-card__title">Ты — приятная загадка</h3>
+            <h3 class="fact-card__title">Да, я опоздал с подарком</h3>
             <p class="fact-card__text">
-              Я пока не знаю твой любимый фильм, кофе или песню на репите. Зато в этом есть плюс: всё самое интересное о тебе ещё предстоит узнать.
+              Но вместо дежурного «с прошедшим» в переписке хотелось сделать для тебя отдельное маленькое пространство — пусть праздник продлится ещё на один день.
             </p>
           </article>
 
           <article class="fact-card reveal">
             <span class="fact-card__num">03</span>
-            <h3 class="fact-card__title">Сегодня можно всё</h3>
+            <h3 class="fact-card__title">Ты пока — загадка</h3>
             <p class="fact-card__text">
-              По крайней мере — улыбаться без причины, принимать комплименты, не спешить и позволить себе именно такой день, какой хочется тебе.
+              Я ещё не знаю твой любимый цвет, музыку или чем ты увлекаешься. Но в самом конце страницы это легко исправить за 30 секунд.
             </p>
           </article>
 
           <article class="fact-card reveal">
             <span class="fact-card__num">04</span>
-            <h3 class="fact-card__title">Вкус к деталям</h3>
+            <h3 class="fact-card__title">Внимание к мелочам</h3>
             <p class="fact-card__text">
-              Ты дочитала до четвёртой карточки — а значит, умеешь замечать мелочи и ценить старание. Это уже очень редкое и классное качество.
+              Если ты открыла сайт и дочитала до четвёртой карточки — значит, ценишь старание, даже когда оно прилетает с задержкой.
             </p>
           </article>
         </div>
@@ -164,7 +164,6 @@
             <!-- Bottom cake tier -->
             <path d="M74 205 L74 262 C74 274 286 274 286 262 L286 205 Z" fill="#f2d5c4" />
             <ellipse cx="180" cy="205" rx="106" ry="18" fill="#fae6da" />
-            <!-- Bottom frosting drips -->
             <path
               d="M74 205 C74 218 98 228 112 218 C126 208 134 234 152 224 C168 214 176 236 196 226 C214 216 224 232 242 222 C258 213 286 218 286 205 C286 195 240 187 180 187 C120 187 74 195 74 205 Z"
               fill="#fff7f2"
@@ -173,7 +172,6 @@
             <!-- Top cake tier -->
             <path d="M104 142 L104 198 C104 208 256 208 256 198 L256 142 Z" fill="#e89984" />
             <ellipse cx="180" cy="142" rx="76" ry="14" fill="#f4b3a0" />
-            <!-- Top frosting drips -->
             <path
               d="M104 142 C104 153 122 162 134 154 C146 146 154 166 168 158 C182 150 190 167 204 158 C218 149 230 164 242 154 C252 146 256 149 256 142 C256 134 222 128 180 128 C138 128 104 134 104 142 Z"
               fill="#fffaf6"
@@ -248,9 +246,9 @@
 
         <div class="cake-copy reveal">
           <span class="section-eyebrow">Традиция, которую нельзя пропускать</span>
-          <h2 class="section-title">Загадай желание и задуй свечи</h2>
+          <h2 class="section-title">Загадай ещё одно желание на 16 лет</h2>
           <p class="section-subtitle">
-            Нажимай на свечи прямо на торте (или задуй все разом). Главное — не забудь загадать то самое желание!
+            Даже если настоящий торт уже съеден — дополнительное желание никогда не бывает лишним. Нажимай на свечи или задуй все сразу.
           </p>
 
           <div class="cake-status" id="cake-status">
@@ -271,7 +269,7 @@
           <div id="wish-unlocked" class="wish-unlocked" aria-live="polite">
             <div class="wish-unlocked__badge">✨ Желание отправлено</div>
             <p class="wish-unlocked__text">
-              Пусть всё, что ты сейчас загадала, найдёт самую красивую дорогу в реальность — без лишней суеты и с приятными сюрпризами по пути.
+              Пусть в твоих 16 всё задуманное сбывается легко и красиво — с крутыми моментами и приятными людьми рядом.
             </p>
           </div>
         </div>
@@ -284,7 +282,7 @@
         <div class="section-head section-head--row reveal">
           <div>
             <span class="section-eyebrow">Немного магии</span>
-            <h2 class="section-title">Вытяни предсказания на этот год</h2>
+            <h2 class="section-title">Вытяни предсказания на твои 16</h2>
             <p class="section-subtitle">
               Открой любую карту — или нажми кнопку, чтобы выбрать случайную.
             </p>
@@ -301,72 +299,113 @@
       </div>
     </section>
 
-    <!-- Get-to-know-you / Gift Choice Builder -->
+    <!-- Get-to-know-you / Next Gift & Website Profile Builder -->
     <section id="choice-section" class="section section--tinted">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-eyebrow">Честный вопрос вместо угадывания</span>
-          <h2 class="section-title">Раз я мало тебя знаю — помоги мне попасть в точку</h2>
+          <span class="section-eyebrow">Раз я мало тебя знаю</span>
+          <h2 class="section-title">Помоги сделать следующий сайт идеально под тебя</h2>
           <p class="section-subtitle">
-            Выбери то, что тебе действительно по душе, и отправь ответ дарителю прямо с сайта в один клик.
+            Отметь всё, что тебе близко — и нажми «Отправить», чтобы ответы прилетели ко мне в один клик.
           </p>
         </div>
 
         <div class="builder-grid">
           <div class="builder-controls reveal">
             <div class="choice-group">
-              <h3 class="choice-group__title">1. Какой маленький знак внимания радует больше всего?</h3>
+              <h3 class="choice-group__title">1. Твой любимый цвет или палитра?</h3>
+              <div class="chips" data-group="color">
+                <button class="chip is-active" type="button" data-value="Нежно-розовый / пудровый">
+                  <span class="chip__dot" style="background: #f4b6c2;"></span>Розовый / пудровый
+                </button>
+                <button class="chip" type="button" data-value="Лавандовый / сиреневый">
+                  <span class="chip__dot" style="background: #b8a9e8;"></span>Лавандовый
+                </button>
+                <button class="chip" type="button" data-value="Чёрный / тёмный стильный">
+                  <span class="chip__dot" style="background: #231f28;"></span>Чёрный / тёмный
+                </button>
+                <button class="chip" type="button" data-value="Небесно-голубой">
+                  <span class="chip__dot" style="background: #8cc4eb;"></span>Голубой
+                </button>
+                <button class="chip" type="button" data-value="Изумрудный / шалфей">
+                  <span class="chip__dot" style="background: #77a88d;"></span>Зелёный / шалфей
+                </button>
+                <button class="chip" type="button" data-value="Вишнёвый / бордовый">
+                  <span class="chip__dot" style="background: #9f2b42;"></span>Вишнёвый / красный
+                </button>
+                <button class="chip" type="button" data-value="Бежевый / тёплый нюд">
+                  <span class="chip__dot" style="background: #d8c0a8;"></span>Бежевый / нюд
+                </button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">2. Какой стиль и атмосфера тебе ближе?</h3>
+              <div class="chips" data-group="style">
+                <button class="chip is-active" type="button" data-value="Нежный минимализм (эстетика Pinterest)">✨ Нежный минимализм</button>
+                <button class="chip" type="button" data-value="Тёмный стильный / неон / гранж">🖤 Тёмный и дерзкий</button>
+                <button class="chip" type="button" data-value="Уютный, тёплый, как фотоплёнка">🎞️ Уют и фотоплёнка</button>
+                <button class="chip" type="button" data-value="Яркий, динамичный и весёлый">🌈 Яркий и весёлый</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">3. Какую музыку слушаешь чаще всего?</h3>
+              <div class="chips" data-group="music">
+                <button class="chip is-active" type="button" data-value="Инди / атмосферная / альт">🎧 Инди / атмосферная</button>
+                <button class="chip" type="button" data-value="Поп / танцевальная">💃 Поп / тренды</button>
+                <button class="chip" type="button" data-value="Рэп / хип-хоп / R&B">🎤 Хип-хоп / R&B</button>
+                <button class="chip" type="button" data-value="Рок / гитарная">🎸 Рок</button>
+                <button class="chip" type="button" data-value="Разную — всё под настроение">🔀 Всё под настроение</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">4. Чем увлекаешься? <span class="choice-group__hint">(можно выбрать несколько)</span></h3>
+              <div class="chips" data-group="hobbies" data-multi="true">
+                <button class="chip is-active" type="button" data-value="Рисование / дизайн">🎨 Рисование / дизайн</button>
+                <button class="chip" type="button" data-value="Фото / видео / монтаж">📸 Фото / видео</button>
+                <button class="chip" type="button" data-value="Кино / сериалы / аниме">🎬 Сериалы / аниме</button>
+                <button class="chip" type="button" data-value="Игры">🎮 Игры</button>
+                <button class="chip" type="button" data-value="Музыка / танцы">🎵 Музыка / танцы</button>
+                <button class="chip" type="button" data-value="Спорт / прогулки">🏃 Спорт / прогулки</button>
+                <button class="chip" type="button" data-value="Книги">📚 Книги</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">5. Какой мини-сюрприз радует больше всего?</h3>
               <div class="chips" data-group="gift">
-                <button class="chip is-active" type="button" data-value="Вкусный кофе / матча и десерт">☕ Кофе / матча и десерт</button>
-                <button class="chip" type="button" data-value="Красивый букет без повода">💐 Красивый букет</button>
-                <button class="chip" type="button" data-value="Билет в кино, театр или на выставку">🎟️ Кино / выставка</button>
-                <button class="chip" type="button" data-value="Приятный сюрприз на твой вкус">🎁 Сюрприз на твой вкус</button>
+                <button class="chip is-active" type="button" data-value="Вкусный кофе / матча и десерт">☕ Кофе / бабл-ти и десерт</button>
+                <button class="chip" type="button" data-value="Красивый букет без повода">💐 Цветы</button>
+                <button class="chip" type="button" data-value="Кино, выставка или концерт">🎟️ Кино / концерт</button>
+                <button class="chip" type="button" data-value="Сюрприз на твой вкус">🎁 Сюрприз на твой вкус</button>
               </div>
             </div>
 
             <div class="choice-group">
-              <h3 class="choice-group__title">2. Главный вайб на новый год жизни?</h3>
-              <div class="chips" data-group="vibe">
-                <button class="chip is-active" type="button" data-value="Спонтанные поездки и приключения">✈️ Поездки и приключения</button>
-                <button class="chip" type="button" data-value="Уют, гармония и время для себя">🕯️ Уют и гармония</button>
-                <button class="chip" type="button" data-value="Новые проекты и яркие победы">🚀 Драйв и победы</button>
-                <button class="chip" type="button" data-value="Тёплые встречи и душевные разговоры">🥂 Тёплые встречи</button>
-              </div>
-            </div>
-
-            <div class="choice-group">
-              <h3 class="choice-group__title">3. Если бы это был вкус торта:</h3>
-              <div class="chips" data-group="taste">
-                <button class="chip is-active" type="button" data-value="Шоколад и солёная карамель">🍫 Шоколад и карамель</button>
-                <button class="chip" type="button" data-value="Свежие ягоды и лёгкий крем">🍓 Ягоды и лёгкий крем</button>
-                <button class="chip" type="button" data-value="Фисташка с малиной">💚 Фисташка и малина</button>
-                <button class="chip" type="button" data-value="Неважно, главное — хорошая компания">✨ Главное — компания</button>
-              </div>
-            </div>
-
-            <div class="choice-group">
-              <label class="choice-group__title" for="vika-note">4. Пара слов от тебя (по желанию):</label>
-              <input
+              <label class="choice-group__title" for="vika-note">6. Ещё пара деталей о тебе (необязательно):</label>
+              <textarea
                 id="vika-note"
-                class="text-input"
-                type="text"
-                maxlength="140"
-                placeholder="Например: обожаю пионы и утренний флэт уайт"
-              />
+                class="text-input text-input--area"
+                rows="3"
+                maxlength="280"
+                placeholder="Любимое животное, цветы, фильм, игра, любимый напиток или другой цвет..."
+              ></textarea>
             </div>
           </div>
 
           <aside class="builder-summary reveal">
             <div class="summary-card">
               <div class="summary-card__header">
-                <span class="summary-card__tag">Подсказка для дарителя</span>
+                <span class="summary-card__tag">Анкета для нового сайта</span>
                 <span aria-hidden="true">💌</span>
               </div>
-              <h3 class="summary-card__title">Профиль праздника Вики</h3>
+              <h3 class="summary-card__title">Профиль Вики · 16</h3>
               <p id="summary-preview" class="summary-card__preview"></p>
               <div class="summary-card__actions">
                 <button id="send-telegram-btn" class="btn btn--primary btn--full" type="button">
-                  <span>Отправить ответ дарителю</span>
+                  <span>Отправить дарителю</span>
                   <span aria-hidden="true">💌</span>
                 </button>
                 <button id="copy-answer-btn" class="btn btn--ghost btn--full btn--compact" type="button">
@@ -386,13 +425,13 @@
       <div class="container">
         <div class="closing-card reveal">
           <span class="closing-card__spark" aria-hidden="true">✦</span>
-          <h2 class="closing-card__title">Пусть этот год будет добрым к тебе, Вика</h2>
+          <h2 class="closing-card__title">Пусть твои 16 будут потрясающими, Вика</h2>
           <p id="custom-message-display" class="closing-card__message">
-            Пусть рядом всегда будут люди, с которыми легко смеяться и можно просто молчать, а поводов для радости будет больше, чем свободных дней в календаре. С днём рождения!
+            Пусть рядом всегда будут свои люди, с которыми легко смеяться и можно не притворяться, а этот год подарит побольше крутых историй, вдохновения и счастливых совпадений. С прошедшим днём рождения!
           </p>
           <div class="closing-card__footer">
             <span class="closing-card__from-label">С теплом,</span>
-            <span id="sender-name-display" class="closing-card__from">твой тайный (или не очень) поздравитель</span>
+            <span id="sender-name-display" class="closing-card__from">твой опоздавший, но старательный поздравитель</span>
           </div>
           <button id="celebrate-again-btn" class="btn btn--ghost" type="button">
             <span>Запустить салют ещё раз</span>
@@ -405,7 +444,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>Сделано с теплом ко дню рождения Вики</span>
+      <span>Сделано с теплом к 16-летию Вики</span>
       <button id="open-setup-btn" class="footer__link" type="button">
         Настроить подпись и текст (для дарителя)
       </button>
