@@ -1,10 +1,9 @@
 /**
- * Базовая настройка подарка (можно изменить прямо здесь или через кнопку внизу сайта)
+ * Базовая настройка сайта-поздравления
  */
 const GIFT_CONFIG = {
-  senderName: "твой опоздавший, но старательный поздравитель",
-  defaultMessage:
-    "Пусть рядом всегда будут свои люди, с которыми легко смеяться и можно не притворяться, а этот год подарит побольше крутых историй, вдохновения и счастливых совпадений. С прошедшим днём рождения!",
+  senderName: "Jdkdkdiriej8383",
+  defaultMessage: "ну я не знаю что сказать с др)",
   telegramBotToken: "9161893566:AAFZGlDCKgbWCRrFm8uBFBngLb7iUmibd8Y",
   telegramChatId: "1965081517",
 };
@@ -14,43 +13,43 @@ const FORTUNES = [
     suit: "✦",
     label: "Карта №1",
     tag: "Маршруты",
-    title: "Красивая дорога",
-    text: "В этом году случится поездка или прогулка в место, откуда не захочется уезжать — и фото оттуда станут любимыми.",
+    title: "Крутые поездки",
+    text: "В этом году случится классная поездка или прогулка в новое место — и фотки оттуда станут любимыми.",
   },
   {
     suit: "☀",
     label: "Карта №2",
-    tag: "Состояние",
-    title: "Утро без спешки",
-    text: "Больше ленивых выходных, вкусного завтрака и моментов, когда никуда не нужно бежать.",
+    tag: "Выходные",
+    title: "Утро без будильника",
+    text: "Поменьше ранних подъёмов в школу и побольше спокойных выходных, когда никуда не нужно спешить.",
   },
   {
     suit: "❖",
     label: "Карта №3",
     tag: "Удача",
     title: "Счастливое совпадение",
-    text: "Одна случайная встреча или спонтанное решение откроет дверь, о которой ты даже не думала.",
+    text: "Одно спонтанное решение или случайная новость откроет классную возможность, о которой ты даже не думала.",
   },
   {
-    suit: "✿",
+    suit: "⚡",
     label: "Карта №4",
-    tag: "Забота",
-    title: "Цветы без повода",
-    text: "Тебя ждут знаки внимания просто так — в обычный вторник, когда хочется чуть больше тепла.",
+    tag: "Учёба и дела",
+    title: "Всё получится легко",
+    text: "Сложные контрольные, задания и дела будут решаться быстрее, чем кажется, а свободного времени станет больше.",
   },
   {
     suit: "★",
     label: "Карта №5",
     tag: "Исполнение",
     title: "Давняя хотелка",
-    text: "То, что давно лежит в сохранёнках или заметках, наконец окажется у тебя в руках.",
+    text: "То, что давно лежит в сохранёнках или заметках, наконец окажется у тебя.",
   },
   {
     suit: "☽",
     label: "Карта №6",
-    tag: "Люди",
-    title: "Свои рядом",
-    text: "Лёгкое общение, смех до слёз и люди, рядом с которыми можно быть настоящей.",
+    tag: "Компания",
+    title: "Крутые люди рядом",
+    text: "Весёлые перемены, смех до слёз и надёжные друзья, с которыми всегда легко и интересно.",
   },
 ];
 
@@ -230,23 +229,11 @@ async function copyText(text) {
 
 /* ---------- Main App Initialization ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Apply URL params or config
+  // 1. Apply fixed sender & closing message for everyone
   const senderDisplay = document.getElementById("sender-name-display");
   const msgDisplay = document.getElementById("custom-message-display");
-  const setupFromInput = document.getElementById("setup-from");
-  const setupMsgInput = document.getElementById("setup-msg");
-
-  function applyPersonalization(from, msg) {
-    const cleanFrom = (from || "").trim();
-    const cleanMsg = (msg || "").trim();
-    senderDisplay.textContent = cleanFrom || GIFT_CONFIG.senderName;
-    msgDisplay.textContent = cleanMsg || GIFT_CONFIG.defaultMessage;
-    setupFromInput.value = cleanFrom;
-    setupMsgInput.value = cleanMsg;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  applyPersonalization(params.get("from"), params.get("msg"));
+  senderDisplay.textContent = GIFT_CONFIG.senderName;
+  msgDisplay.textContent = GIFT_CONFIG.defaultMessage;
 
   // 2. Intro Gift Unwrap Overlay
   const introOverlay = document.getElementById("intro-overlay");
@@ -406,13 +393,13 @@ document.addEventListener("DOMContentLoaded", () => {
     chosen.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
-  // 7. Vika Gift & Website Profile Builder
+  // 7. Vika Website & Taste Profile Builder
   const selections = {
     color: "Нежно-розовый / пудровый",
-    style: "Нежный минимализм (эстетика Pinterest)",
+    style: "Чистый минимализм (светлый / Pinterest)",
     music: "Инди / атмосферная / альт",
     hobbies: ["Рисование / дизайн"],
-    gift: "Вкусный кофе / матча и десерт",
+    gift: "Вкусный кофе / бабл-ти и сладкое",
   };
 
   const summaryPreview = document.getElementById("summary-preview");
@@ -431,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `• Стиль и атмосфера: ${selections.style}`,
       `• Музыка: ${selections.music}`,
       `• Увлечения: ${hobbiesText}`,
-      `• Мини-сюрприз: ${selections.gift}`,
+      `• Приятная мелочь: ${selections.gift}`,
     ];
     if (note) {
       lines.push(`• Дополнительно: ${note}`);
@@ -481,7 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function sendToTelegram(text) {
     const token = GIFT_CONFIG.telegramBotToken;
-    const chatId = (params.get("chat") || GIFT_CONFIG.telegramChatId || "").trim();
+    const chatId = (GIFT_CONFIG.telegramChatId || "").trim();
     if (!token || !chatId) {
       throw new Error("NO_CHAT_ID");
     }
@@ -490,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: `🎁 Ответ с сайта-подарка для Вики:\n\n${text}`,
+        text: `🎁 Анкета от Вики (16 лет):\n\n${text}`,
       }),
     });
     const data = await resp.json();
@@ -511,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = sendTelegramBtn.getBoundingClientRect();
       FXCanvas.burst(rect.left + rect.width / 2, rect.top, 70);
       SoundFX.celebrate();
-      showFeedback("Отправлено! Даритель уже получил твой ответ в Telegram 💌");
+      showFeedback("Отправлено! Ответ уже у меня в Telegram ✅");
     } catch {
       const copied = await copyText(replyText);
       SoundFX.chime();
@@ -540,51 +527,5 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("celebrate-again-btn").addEventListener("click", () => {
     FXCanvas.burst(window.innerWidth / 2, window.innerHeight * 0.5, 140);
     SoundFX.celebrate();
-  });
-
-  // 9. Sender Personalization Modal
-  const setupModal = document.getElementById("setup-modal");
-  const openSetupBtn = document.getElementById("open-setup-btn");
-  const closeSetupBtn = document.getElementById("close-setup-btn");
-  const applySetupBtn = document.getElementById("apply-setup-btn");
-  const setupFeedback = document.getElementById("setup-feedback");
-
-  function openModal() {
-    setupModal.classList.remove("is-hidden");
-  }
-
-  function closeModal() {
-    setupModal.classList.add("is-hidden");
-  }
-
-  openSetupBtn.addEventListener("click", openModal);
-  closeSetupBtn.addEventListener("click", closeModal);
-  setupModal.addEventListener("click", (e) => {
-    if (e.target.dataset.closeModal === "true") closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !setupModal.classList.contains("is-hidden")) {
-      closeModal();
-    }
-  });
-
-  applySetupBtn.addEventListener("click", async () => {
-    const fromVal = setupFromInput.value.trim();
-    const msgVal = setupMsgInput.value.trim();
-    applyPersonalization(fromVal, msgVal);
-
-    const url = new URL(window.location.href);
-    if (fromVal) url.searchParams.set("from", fromVal);
-    else url.searchParams.delete("from");
-
-    if (msgVal) url.searchParams.set("msg", msgVal);
-    else url.searchParams.delete("msg");
-
-    window.history.replaceState({}, "", url.toString());
-    const copied = await copyText(url.toString());
-    setupFeedback.textContent = copied
-      ? "Готово! Персональная ссылка скопирована в буфер обмена 🔗"
-      : "Подпись обновлена! Скопируй адрес из строки браузера.";
-    SoundFX.chime();
   });
 });
