@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днём рождения, Вика ✨</title>
+  <meta name="description" content="Интерактивный сайт-подарок на день рождения для Вики" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background ambient canvas (sparkles & confetti) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft radial glows -->
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Gift Unwrap Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="gift-card">
+      <div class="gift-card__ribbon-v" aria-hidden="true"></div>
+      <div class="gift-card__ribbon-h" aria-hidden="true"></div>
+      <div class="gift-card__badge">Специальная доставка</div>
+      <div class="gift-card__seal" aria-hidden="true">V</div>
+      <h1 id="intro-title" class="gift-card__title">Для Вики</h1>
+      <p class="gift-card__subtitle">
+        Внутри — немного тепла, пара честных признаний и интерактивный сюрприз ко дню рождения.
+      </p>
+      <button id="open-gift-btn" class="btn btn--primary btn--glow" type="button">
+        <span>Открыть подарок</span>
+        <span class="btn__icon" aria-hidden="true">✨</span>
+      </button>
+      <p class="gift-card__hint">Лучше открывать с хорошим настроением</p>
+    </div>
+  </div>
+
+  <!-- Minimal Header -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#hero" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>VIKA · BIRTHDAY EDITION</span>
+      </a>
+      <div class="topbar__actions">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Включить или выключить звук" title="Звуковые эффекты">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+          <span class="icon-btn__label">Звук</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="pill reveal">
+            <span class="pill__spark" aria-hidden="true">✦</span>
+            <span>С днём рождения</span>
+          </div>
+          <h1 class="hero__title reveal">
+            С днём рождения, <span class="accent-italic">Вика!</span>
+          </h1>
+          <p class="hero__lead reveal">
+            Признаюсь честно: я пока знаю о тебе совсем немного. Но вместо дежурной открытки из мессенджера хотелось подарить тебе маленькое, красивое пространство, где всё сделано специально для тебя.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#cake-section" class="btn btn--primary">
+              <span>Загадать желание</span>
+              <span aria-hidden="true">🎂</span>
+            </a>
+            <a href="#facts-section" class="btn btn--ghost">
+              <span>Листать дальше</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="monogram-card">
+            <div class="monogram-card__ring"></div>
+            <div class="monogram-card__inner">
+              <span class="monogram-card__kicker">LIMITED EDITION</span>
+              <span class="monogram-card__letter">V</span>
+              <span class="monogram-card__caption">Пусть этот год будет твоим любимым</span>
+            </div>
+            <div class="floating-tag floating-tag--1">✨ Новые мечты</div>
+            <div class="floating-tag floating-tag--2">🥂 Тёплые вечера</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest & Playful Facts -->
+    <section id="facts-section" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Честно без прикрас</span>
+          <h2 class="section-title">Четыре вещи, которые я о тебе уже знаю</h2>
+          <p class="section-subtitle">
+            Даже когда информации немного, самые главные факты всё равно на поверхности.
+          </p>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-card reveal">
+            <span class="fact-card__num">01</span>
+            <h3 class="fact-card__title">Имя — уже про победу</h3>
+            <p class="fact-card__text">
+              Вика — от латинского <em>Victoria</em>. Пусть в новом году любые твои планы, идеи и смелые задумки складываются именно так — легко и в твою пользу.
+            </p>
+          </article>
+
+          <article class="fact-card reveal">
+            <span class="fact-card__num">02</span>
+            <h3 class="fact-card__title">Ты — приятная загадка</h3>
+            <p class="fact-card__text">
+              Я пока не знаю твой любимый фильм, кофе или песню на репите. Зато в этом есть плюс: всё самое интересное о тебе ещё предстоит узнать.
+            </p>
+          </article>
+
+          <article class="fact-card reveal">
+            <span class="fact-card__num">03</span>
+            <h3 class="fact-card__title">Сегодня можно всё</h3>
+            <p class="fact-card__text">
+              По крайней мере — улыбаться без причины, принимать комплименты, не спешить и позволить себе именно такой день, какой хочется тебе.
+            </p>
+          </article>
+
+          <article class="fact-card reveal">
+            <span class="fact-card__num">04</span>
+            <h3 class="fact-card__title">Вкус к деталям</h3>
+            <p class="fact-card__text">
+              Ты дочитала до четвёртой карточки — а значит, умеешь замечать мелочи и ценить старание. Это уже очень редкое и классное качество.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cake Section -->
+    <section id="cake-section" class="section section--tinted">
+      <div class="container cake-layout">
+        <div class="cake-stage reveal">
+          <div class="cake-glow" aria-hidden="true"></div>
+          <svg
+            id="birthday-cake"
+            class="cake-svg"
+            viewBox="0 0 360 320"
+            role="img"
+            aria-label="Интерактивный праздничный торт с пятью свечами"
+          >
+            <!-- Plate -->
+            <ellipse cx="180" cy="276" rx="134" ry="20" fill="#e8ddd0" />
+            <ellipse cx="180" cy="272" rx="122" ry="15" fill="#f7f1e8" />
+
+            <!-- Bottom cake tier -->
+            <path d="M74 205 L74 262 C74 274 286 274 286 262 L286 205 Z" fill="#f2d5c4" />
+            <ellipse cx="180" cy="205" rx="106" ry="18" fill="#fae6da" />
+            <!-- Bottom frosting drips -->
+            <path
+              d="M74 205 C74 218 98 228 112 218 C126 208 134 234 152 224 C168 214 176 236 196 226 C214 216 224 232 242 222 C258 213 286 218 286 205 C286 195 240 187 180 187 C120 187 74 195 74 205 Z"
+              fill="#fff7f2"
+            />
+
+            <!-- Top cake tier -->
+            <path d="M104 142 L104 198 C104 208 256 208 256 198 L256 142 Z" fill="#e89984" />
+            <ellipse cx="180" cy="142" rx="76" ry="14" fill="#f4b3a0" />
+            <!-- Top frosting drips -->
+            <path
+              d="M104 142 C104 153 122 162 134 154 C146 146 154 166 168 158 C182 150 190 167 204 158 C218 149 230 164 242 154 C252 146 256 149 256 142 C256 134 222 128 180 128 C138 128 104 134 104 142 Z"
+              fill="#fffaf6"
+            />
+
+            <!-- Decorative berries / sprinkles -->
+            <circle cx="132" cy="142" r="4" fill="#d95f47" />
+            <circle cx="164" cy="146" r="3.5" fill="#d4a353" />
+            <circle cx="198" cy="145" r="4" fill="#d95f47" />
+            <circle cx="228" cy="141" r="3.5" fill="#d4a353" />
+            <circle cx="118" cy="242" r="3.5" fill="#d95f47" opacity="0.65" />
+            <circle cx="180" cy="248" r="3.5" fill="#d4a353" opacity="0.75" />
+            <circle cx="242" cy="242" r="3.5" fill="#d95f47" opacity="0.65" />
+
+            <!-- 5 Interactive Candles -->
+            <g class="candle" data-candle="0" tabindex="0" role="button" aria-label="Свеча 1 — нажми, чтобы задуть">
+              <rect x="122" y="92" width="10" height="44" rx="4" fill="#f7e3af" />
+              <path d="M122 104 L132 98 M122 118 L132 112" stroke="#d4a353" stroke-width="2" />
+              <line x1="127" y1="86" x2="127" y2="92" stroke="#5b463c" stroke-width="2" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M127 64 C134 73 135 83 127 87 C119 83 120 73 127 64 Z" fill="#ff9f43" />
+                <path class="flame-inner" d="M127 71 C131 76 131 82 127 85 C123 82 123 76 127 71 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="127" cy="74" r="5" fill="#b9aca3" opacity="0" />
+            </g>
+
+            <g class="candle" data-candle="1" tabindex="0" role="button" aria-label="Свеча 2 — нажми, чтобы задуть">
+              <rect x="148" y="84" width="10" height="48" rx="4" fill="#f3b6a6" />
+              <path d="M148 98 L158 92 M148 114 L158 108" stroke="#d95f47" stroke-width="2" />
+              <line x1="153" y1="78" x2="153" y2="84" stroke="#5b463c" stroke-width="2" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M153 56 C160 65 161 75 153 79 C145 75 146 65 153 56 Z" fill="#ff9f43" />
+                <path class="flame-inner" d="M153 63 C157 68 157 74 153 77 C149 74 149 68 153 63 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="153" cy="66" r="5" fill="#b9aca3" opacity="0" />
+            </g>
+
+            <g class="candle" data-candle="2" tabindex="0" role="button" aria-label="Свеча 3 — нажми, чтобы задуть">
+              <rect x="175" y="78" width="10" height="52" rx="4" fill="#fff4d6" />
+              <path d="M175 94 L185 88 M175 110 L185 104" stroke="#d4a353" stroke-width="2" />
+              <line x1="180" y1="72" x2="180" y2="78" stroke="#5b463c" stroke-width="2" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M180 50 C187 59 188 69 180 73 C172 69 173 59 180 50 Z" fill="#ff9f43" />
+                <path class="flame-inner" d="M180 57 C184 62 184 68 180 71 C176 68 176 62 180 57 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="180" cy="60" r="5" fill="#b9aca3" opacity="0" />
+            </g>
+
+            <g class="candle" data-candle="3" tabindex="0" role="button" aria-label="Свеча 4 — нажми, чтобы задуть">
+              <rect x="202" y="84" width="10" height="48" rx="4" fill="#f3b6a6" />
+              <path d="M202 98 L212 92 M202 114 L212 108" stroke="#d95f47" stroke-width="2" />
+              <line x1="207" y1="78" x2="207" y2="84" stroke="#5b463c" stroke-width="2" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M207 56 C214 65 215 75 207 79 C199 75 200 65 207 56 Z" fill="#ff9f43" />
+                <path class="flame-inner" d="M207 63 C211 68 211 74 207 77 C203 74 203 68 207 63 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="207" cy="66" r="5" fill="#b9aca3" opacity="0" />
+            </g>
+
+            <g class="candle" data-candle="4" tabindex="0" role="button" aria-label="Свеча 5 — нажми, чтобы задуть">
+              <rect x="228" y="92" width="10" height="44" rx="4" fill="#f7e3af" />
+              <path d="M228 104 L238 98 M228 118 L238 112" stroke="#d4a353" stroke-width="2" />
+              <line x1="233" y1="86" x2="233" y2="92" stroke="#5b463c" stroke-width="2" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M233 64 C240 73 241 83 233 87 C225 83 226 73 233 64 Z" fill="#ff9f43" />
+                <path class="flame-inner" d="M233 71 C237 76 237 82 233 85 C229 82 229 76 233 71 Z" fill="#fff3b0" />
+              </g>
+              <circle class="smoke" cx="233" cy="74" r="5" fill="#b9aca3" opacity="0" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="cake-copy reveal">
+          <span class="section-eyebrow">Традиция, которую нельзя пропускать</span>
+          <h2 class="section-title">Загадай желание и задуй свечи</h2>
+          <p class="section-subtitle">
+            Нажимай на свечи прямо на торте (или задуй все разом). Главное — не забудь загадать то самое желание!
+          </p>
+
+          <div class="cake-status" id="cake-status">
+            Осталось свечей: <strong id="candles-left">5</strong> из 5
+          </div>
+
+          <div class="cake-actions">
+            <button id="blow-all-btn" class="btn btn--primary" type="button">
+              <span>Задуть все свечи</span>
+              <span aria-hidden="true">🌬️</span>
+            </button>
+            <button id="relight-btn" class="btn btn--ghost is-hidden" type="button">
+              <span>Зажечь ещё раз</span>
+              <span aria-hidden="true">🕯️</span>
+            </button>
+          </div>
+
+          <div id="wish-unlocked" class="wish-unlocked" aria-live="polite">
+            <div class="wish-unlocked__badge">✨ Желание отправлено</div>
+            <p class="wish-unlocked__text">
+              Пусть всё, что ты сейчас загадала, найдёт самую красивую дорогу в реальность — без лишней суеты и с приятными сюрпризами по пути.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fortune / Wish Cards -->
+    <section id="cards-section" class="section">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-eyebrow">Немного магии</span>
+            <h2 class="section-title">Вытяни предсказания на этот год</h2>
+            <p class="section-subtitle">
+              Открой любую карту — или нажми кнопку, чтобы выбрать случайную.
+            </p>
+          </div>
+          <button id="random-card-btn" class="btn btn--ghost" type="button">
+            <span>Открыть случайную</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <div id="fortune-grid" class="fortune-grid">
+          <!-- Cards populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Get-to-know-you / Gift Choice Builder -->
+    <section id="choice-section" class="section section--tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Честный вопрос вместо угадывания</span>
+          <h2 class="section-title">Раз я мало тебя знаю — помоги мне попасть в точку</h2>
+          <p class="section-subtitle">
+            Выбери то, что тебе действительно по душе, и отправь ответ дарителю прямо с сайта в один клик.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-controls reveal">
+            <div class="choice-group">
+              <h3 class="choice-group__title">1. Какой маленький знак внимания радует больше всего?</h3>
+              <div class="chips" data-group="gift">
+                <button class="chip is-active" type="button" data-value="Вкусный кофе / матча и десерт">☕ Кофе / матча и десерт</button>
+                <button class="chip" type="button" data-value="Красивый букет без повода">💐 Красивый букет</button>
+                <button class="chip" type="button" data-value="Билет в кино, театр или на выставку">🎟️ Кино / выставка</button>
+                <button class="chip" type="button" data-value="Приятный сюрприз на твой вкус">🎁 Сюрприз на твой вкус</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">2. Главный вайб на новый год жизни?</h3>
+              <div class="chips" data-group="vibe">
+                <button class="chip is-active" type="button" data-value="Спонтанные поездки и приключения">✈️ Поездки и приключения</button>
+                <button class="chip" type="button" data-value="Уют, гармония и время для себя">🕯️ Уют и гармония</button>
+                <button class="chip" type="button" data-value="Новые проекты и яркие победы">🚀 Драйв и победы</button>
+                <button class="chip" type="button" data-value="Тёплые встречи и душевные разговоры">🥂 Тёплые встречи</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <h3 class="choice-group__title">3. Если бы это был вкус торта:</h3>
+              <div class="chips" data-group="taste">
+                <button class="chip is-active" type="button" data-value="Шоколад и солёная карамель">🍫 Шоколад и карамель</button>
+                <button class="chip" type="button" data-value="Свежие ягоды и лёгкий крем">🍓 Ягоды и лёгкий крем</button>
+                <button class="chip" type="button" data-value="Фисташка с малиной">💚 Фисташка и малина</button>
+                <button class="chip" type="button" data-value="Неважно, главное — хорошая компания">✨ Главное — компания</button>
+              </div>
+            </div>
+
+            <div class="choice-group">
+              <label class="choice-group__title" for="vika-note">4. Пара слов от тебя (по желанию):</label>
+              <input
+                id="vika-note"
+                class="text-input"
+                type="text"
+                maxlength="140"
+                placeholder="Например: обожаю пионы и утренний флэт уайт"
+              />
+            </div>
+          </div>
+
+          <aside class="builder-summary reveal">
+            <div class="summary-card">
+              <div class="summary-card__header">
+                <span class="summary-card__tag">Подсказка для дарителя</span>
+                <span aria-hidden="true">💌</span>
+              </div>
+              <h3 class="summary-card__title">Профиль праздника Вики</h3>
+              <p id="summary-preview" class="summary-card__preview"></p>
+              <div class="summary-card__actions">
+                <button id="send-telegram-btn" class="btn btn--primary btn--full" type="button">
+                  <span>Отправить ответ дарителю</span>
+                  <span aria-hidden="true">💌</span>
+                </button>
+                <button id="copy-answer-btn" class="btn btn--ghost btn--full btn--compact" type="button">
+                  <span>Или скопировать текстом</span>
+                  <span aria-hidden="true">📋</span>
+                </button>
+              </div>
+              <p id="copy-feedback" class="summary-card__feedback" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Wish & Signature -->
+    <section id="closing-section" class="section closing">
+      <div class="container">
+        <div class="closing-card reveal">
+          <span class="closing-card__spark" aria-hidden="true">✦</span>
+          <h2 class="closing-card__title">Пусть этот год будет добрым к тебе, Вика</h2>
+          <p id="custom-message-display" class="closing-card__message">
+            Пусть рядом всегда будут люди, с которыми легко смеяться и можно просто молчать, а поводов для радости будет больше, чем свободных дней в календаре. С днём рождения!
+          </p>
+          <div class="closing-card__footer">
+            <span class="closing-card__from-label">С теплом,</span>
+            <span id="sender-name-display" class="closing-card__from">твой тайный (или не очень) поздравитель</span>
+          </div>
+          <button id="celebrate-again-btn" class="btn btn--ghost" type="button">
+            <span>Запустить салют ещё раз</span>
+            <span aria-hidden="true">🎉</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Сделано с теплом ко дню рождения Вики</span>
+      <button id="open-setup-btn" class="footer__link" type="button">
+        Настроить подпись и текст (для дарителя)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Sender Customization Modal -->
+  <div id="setup-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="setup-modal-title">
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <h2 id="setup-modal-title" class="modal__title">Персонализировать подарок</h2>
+        <button id="close-setup-btn" class="modal__close" type="button" aria-label="Закрыть окно">✕</button>
+      </div>
+      <p class="modal__desc">
+        Укажи своё имя и при желании измени финальное пожелание — сайт сформирует персональную ссылку для Вики.
+      </p>
+      <div class="modal__form">
+        <label class="field">
+          <span class="field__label">От кого (твоё имя):</span>
+          <input id="setup-from" class="text-input" type="text" maxlength="60" placeholder="Например: Денис" />
+        </label>
+        <label class="field">
+          <span class="field__label">Личное финальное пожелание (необязательно):</span>
+          <textarea
+            id="setup-msg"
+            class="text-input text-input--area"
+            rows="3"
+            maxlength="320"
+            placeholder="Оставь пустым, чтобы использовать текст по умолчанию"
+          ></textarea>
+        </label>
+        <div class="modal__actions">
+          <button id="apply-setup-btn" class="btn btn--primary" type="button">Применить и скопировать ссылку</button>
+        </div>
+        <p id="setup-feedback" class="summary-card__feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
