@@ -19,7 +19,7 @@
       rel="stylesheet"
     />
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Background ambient canvas (confetti) -->
@@ -416,6 +416,16 @@
                   <span>Отправить ответы</span>
                   <span aria-hidden="true">📩</span>
                 </button>
+                <a
+                  id="tg-fallback-link"
+                  class="btn btn--telegram btn--full is-hidden"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Открыть Telegram и отправить</span>
+                  <span aria-hidden="true">✈️</span>
+                </a>
                 <button id="copy-answer-btn" class="btn btn--ghost btn--full btn--compact" type="button">
                   <span>Или скопировать текстом</span>
                   <span aria-hidden="true">📋</span>
@@ -466,6 +476,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

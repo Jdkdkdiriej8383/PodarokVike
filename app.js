@@ -405,6 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const summaryPreview = document.getElementById("summary-preview");
   const vikaNoteInput = document.getElementById("vika-note");
   const sendTelegramBtn = document.getElementById("send-telegram-btn");
+  const tgFallbackLink = document.getElementById("tg-fallback-link");
   const copyAnswerBtn = document.getElementById("copy-answer-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
@@ -427,7 +428,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderSummary() {
-    summaryPreview.textContent = buildReplyText();
+    const text = buildReplyText();
+    summaryPreview.textContent = text;
+    tgFallbackLink.href = `https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(text)}`;
   }
 
   document.querySelectorAll(".chips").forEach((groupEl) => {
@@ -458,12 +461,15 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSummary();
 
   let feedbackTimer = null;
-  function showFeedback(text) {
+  function showFeedback(text, kind = "") {
     copyFeedback.textContent = text;
+    copyFeedback.classList.remove("is-success", "is-warn");
+    if (kind) copyFeedback.classList.add(kind);
     if (feedbackTimer) clearTimeout(feedbackTimer);
     feedbackTimer = setTimeout(() => {
       copyFeedback.textContent = "";
-    }, 5000);
+      copyFeedback.classList.remove("is-success", "is-warn");
+    }, 8000);
   }
 
   async function sendToTelegram(text) {
@@ -472,19 +478,29 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!token || !chatId) {
       throw new Error("NO_CHAT_ID");
     }
-    const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: `🎁 Анкета от Вики (16 лет):\n\n${text}`,
-      }),
+
+    const body = new URLSearchParams({
+      chat_id: chatId,
+      text: `🎁 Анкета от Вики (16 лет):\n\n${text}`,
     });
-    const data = await resp.json();
-    if (!resp.ok || !data.ok) {
-      throw new Error(data.description || "TELEGRAM_ERROR");
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+    try {
+      const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        body,
+        signal: controller ? controller.signal : undefined,
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.description || "TELEGRAM_ERROR");
+      }
+      return data;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
-    return data;
   }
 
   sendTelegramBtn.addEventListener("click", async () => {
@@ -495,17 +511,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       await sendToTelegram(replyText);
+      tgFallbackLink.classList.add("is-hidden");
       const rect = sendTelegramBtn.getBoundingClientRect();
       FXCanvas.burst(rect.left + rect.width / 2, rect.top, 70);
       SoundFX.celebrate();
-      showFeedback("Отправлено! Ответ уже у меня в Telegram ✅");
+      showFeedback("Отправлено! Ответ уже пришёл в Telegram ✅", "is-success");
     } catch {
+      tgFallbackLink.classList.remove("is-hidden");
       const copied = await copyText(replyText);
       SoundFX.chime();
       showFeedback(
         copied
-          ? "Не получилось отправить автоматически — текст уже скопирован, можно просто вставить его в чат 💬"
-          : "Не получилось отправить автоматически — скопируй текст кнопкой ниже"
+          ? "Без VPN api.telegram.org может не отвечать — текст скопирован, нажми синюю кнопку выше или вставь в Telegram 💬"
+          : "Прямая отправка не сработала — нажми синюю кнопку «Открыть Telegram и отправить» выше 💬",
+        "is-warn"
       );
     } finally {
       sendTelegramBtn.disabled = false;
@@ -519,7 +538,8 @@ document.addEventListener("DOMContentLoaded", () => {
     showFeedback(
       ok
         ? "Скопировано! Осталось отправить в мессенджер 💬"
-        : "Выдели текст выше и скопируй вручную"
+        : "Выдели текст выше и скопируй вручную",
+      ok ? "is-success" : "is-warn"
     );
   });
 

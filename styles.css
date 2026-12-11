@@ -336,6 +336,30 @@ body.is-locked {
   gap: 10px;
 }
 
+.btn--telegram {
+  background: #2481cc;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(36, 129, 204, 0.25);
+}
+
+.btn--telegram:hover {
+  background: #1f73b7;
+}
+
+.summary-card__feedback.is-success {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(56, 142, 92, 0.12);
+  color: #21613c;
+}
+
+.summary-card__feedback.is-warn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(217, 100, 74, 0.11);
+  color: var(--accent-deep);
+}
+
 .is-hidden {
   display: none !important;
 }
